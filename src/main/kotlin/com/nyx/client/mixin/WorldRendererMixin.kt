@@ -8,6 +8,7 @@ import net.minecraft.client.render.RenderTickCounter
 import net.minecraft.client.render.WorldRenderer
 import net.minecraft.client.util.memory.ObjectAllocator
 
+import com.mojang.blaze3d.buffers.GpuBufferSlice
 import org.joml.Matrix4f
 import org.joml.Vector4f
 import org.spongepowered.asm.mixin.Mixin
@@ -26,7 +27,7 @@ open class WorldRendererMixin {
 	@Inject(method = ["render"], at = [At("TAIL")])
 	private fun `nyx$afterWorldRender`(
 		allocator: ObjectAllocator, tickCounter: RenderTickCounter, thickFog: Boolean, camera: Camera,
-		modelView: Matrix4f, rawProjection: Matrix4f, projection: Matrix4f, fogBuffer: Any,
+		modelView: Matrix4f, rawProjection: Matrix4f, projection: Matrix4f, fogBuffer: GpuBufferSlice,
 		fogColor: Vector4f, thickFog2: Boolean, ci: CallbackInfo
 	) {
 		BackTrack.render(MinecraftClient.getInstance(), modelView)
