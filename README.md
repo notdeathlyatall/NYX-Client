@@ -8,7 +8,7 @@ A Fabric client mod for Minecraft **1.21.11** (Java 21). It adds a pixelated pur
 - Left sidebar with sections: **Combat, Movement, Render, Visuals, Utility, World, Inventory, Network, Minigames, Other, Macro, Donut SMP**, plus **ALL**, **ENABLED** and **FAVORITES**.
 - **MACRO** is a new section for macro modules. It is empty for now.
 - **Search bar** under the header: type to filter modules in the open section.
-- Combat modules: **AimAssist**, **AutoClicker**, **BlockHit**, **Triggerbot**, **HitFlick**. Movement: **Snap Tap**. Utility: **Scaffold** (modes Legit, GodBridge, TellyBridge), **AutoMace**, **SpearLunge**, **PearlCatch**, **Free Look**, **Free Cam**. Network: **BackTrack**. Visuals: **Hand Aura**, **Custom Sky**. Modules have toggles, sliders, mode selectors, multi-select lists and text lists.
+- Combat modules: **AimAssist**, **AutoClicker**, **BlockHit**, **Triggerbot**, **HitFlick**. Movement: **Snap Tap**. Utility: **Scaffold** (modes Legit, GodBridge, TellyBridge), **AutoMace**, **SpearLunge**, **PearlCatch**, **Free Look**, **Free Cam**. Network: **BackTrack**. Visuals: **Custom Sky**. Modules have toggles, sliders, mode selectors, multi-select lists and text lists.
 - **Settings** tab with a **Menu Key** row: click the key button, then press the new key or click a mouse button. **Reset** sets it back to Right Alt. Esc cancels while it waits for a key.
 - Rounded glass window and panels, a profile card at the top of the sidebar, pixel icons for every section, a big page title with the search box on the right, rounded module cards, pill switches, soft sliders and rounded dropdowns. Text uses Minecraft's pixel font.
 - Config is saved to `config/nyx.json` (keybind and module values).
@@ -264,22 +264,6 @@ Delays the position updates of a player you attack while they move away, so your
 | Render Server Pos | toggle | on | Draws a box at the delayed server-side position while updates are held. |
 | Color | text | #55FFFF | Box color as hex. `#RRGGBB` or `#AARRGGBB`. |
 
-### Visuals — Hand Aura
-
-Glowing particles around your first person hands. They are drawn in the hand's own matrix space at the end of the vanilla first person item render, so they follow the hands through swings and use animations.
-
-| Setting | type | default | Meaning |
-| --- | --- | --- | --- |
-| Style | DEFAULT / FLAME / ELECTRIC / MAGIC / PULSE / NEBULA | DEFAULT | DEFAULT: soft orbit. FLAME: fast rising warm sparks. ELECTRIC: jittering blue white. MAGIC: slow purple spiral. PULSE: breathing light. NEBULA: slow drifting mixed hues. |
-| Hands | BOTH / LEFT / RIGHT | BOTH | Which hands get the aura. |
-| Count | slider 1–64 | 24 | How many particles orbit each hand. |
-| Spread | slider 0.05–1 | 0.5 | How far the particles float from the hand. |
-| Size | slider 0.01–1 | 0.2 | Particle size. |
-| Speed | slider 1–100 % | 35 % | How fast the particles move. |
-| Opacity | slider 0–100 % | 80 % | Particle brightness. 0 = invisible. |
-| Rainbow | toggle | on | Cycles the hue over time instead of using Color. |
-| Color | text | #7F5FFF | Particle color as hex, used when Rainbow is off. |
-
 ### Visuals — Custom Sky
 
 Recolors the sky dome and the horizon, hides the sun or the moon, and draws a texture from `config/nyx/sky/` over the sky. The overlay is sky aligned: it turns with the sky like the vanilla sun. Put PNG files in `config/nyx/sky/`. With an empty Overlay Texture name, the first PNG in the folder is used.
@@ -328,7 +312,7 @@ Open **Settings > HUD**. All HUD state saves in `config/nyx.json`.
 
 - **HUD ENABLED**, **GLOBAL SCALE**, **GLOBAL OPACITY**, **ELEMENT SPACING**.
 - Expandable sections: **FPS COUNTER** (show, format `FPS: 240` / `240 FPS` / `240`, update interval in frames, background, border, HEX color override), **PING COUNTER** (show, label, background, border, HEX color override), **ARRAY LIST** (show, alignment, text size, item gap, padding, animation speed, background, border, suffix, per-module values, category colors, HEX color override), **DONUT SMP REGION MAP** (show, size, zoom, opacity, rounded corners, border, HEX color), **BLOCK COUNT** (show, background, border, HEX color), **NOTIFICATIONS** (show, show time in seconds, notification sound, background, border, title HEX color).
-- **ARRAY LIST VALUES**: click a module value toggle to add it to that module's array list row. Add several values and they show together as `value1, value2`. Values save in config text `hud.arraylist.values.<module>`. Available values: `AIMASSIST // STRENGTH` (the Smoothness value), `AUTOCLICKER // CPS` (live rate), `AUTOCLICKER // LEFT CPS` and `RIGHT CPS` (the min-max range, for example `10-20`), `BLOCKHIT // CHANCE`, `SCAFFOLD // BLOCKS`, `SCAFFOLD // MODE` (shows `LEGIT`, `GODBRIDGE` or `TELLYBRIDGE`), `SNAP TAP // ACTIVE` (shows `ACTIVE` or `INACTIVE`), `HITFLICK // DEGREES` (the Angle, for example `90°`), `AUTOMACE // HIT` (last mace smash result: `HIT` or `MISS`), `SPEARLUNGE // LUNGE` (shows `LUNGE` right after a lunge), `PEARLCATCH // STATE` (shows `PEARL`, `CHARGE`, `AIM` or `DONE`), `FREE LOOK // ACTIVE` (shows `ACTIVE` while it runs), `FREE CAM // DISTANCE` (distance from your body to the camera, for example `4.2m`). Triggerbot, BackTrack, Hand Aura and Custom Sky have no array list value.
+- **ARRAY LIST VALUES**: click a module value toggle to add it to that module's array list row. Add several values and they show together as `value1, value2`. Values save in config text `hud.arraylist.values.<module>`. Available values: `AIMASSIST // STRENGTH` (the Smoothness value), `AUTOCLICKER // CPS` (live rate), `AUTOCLICKER // LEFT CPS` and `RIGHT CPS` (the min-max range, for example `10-20`), `BLOCKHIT // CHANCE`, `SCAFFOLD // BLOCKS`, `SCAFFOLD // MODE` (shows `LEGIT`, `GODBRIDGE` or `TELLYBRIDGE`), `SNAP TAP // ACTIVE` (shows `ACTIVE` or `INACTIVE`), `HITFLICK // DEGREES` (the Angle, for example `90°`), `AUTOMACE // HIT` (last mace smash result: `HIT` or `MISS`), `SPEARLUNGE // LUNGE` (shows `LUNGE` right after a lunge), `PEARLCATCH // STATE` (shows `PEARL`, `CHARGE`, `AIM` or `DONE`), `FREE LOOK // ACTIVE` (shows `ACTIVE` while it runs), `FREE CAM // DISTANCE` (distance from your body to the camera, for example `4.2m`). Triggerbot, BackTrack and Custom Sky have no array list value.
 - **HUD EDITOR** button opens grid edit mode: drag any element on the grid (including NOTIFICATIONS), drag the map corner handle to resize, right click an element to reset its position, click **GRID SNAP** in the header or press **G** to toggle snap to grid, **R** resets all positions, **F5** reloads the map image, **Esc** returns to Settings > HUD. Positions clamp to the screen and snap to the screen center when close.
 - FPS comes from Minecraft's own FPS counter. Ping comes from the server player list entry; singleplayer shows `--` and a missing connection shows `N/A`.
 - **Donut SMP region map**: NYX includes a built-in region map image (`assets/nyx/textures/hud/donut_map.png`). It shows the 9 x 9 DonutSMP region grid (region numbers, 50,000 blocks per region) for the Overworld border from -225,000 to 225,000 on X and Z. A red dot marks where you are, and a red arrow with a white edge shows which way you are facing (north is up). A label at the bottom of the map shows your region, for example `REGION 14 - NA WEST`. The region numbers and names are the real DonutSMP Overworld regions, the same 9 x 9 shard grid used by the server's region map. The default world bounds are `-225000,225000,-225000,225000`; config text `hud.map.cal` as `minX,maxX,minZ,maxZ` overrides them for another image. When zoom is above 1, the map pans so your dot stays in the middle. Put your own map at `config/nyx/donut_map.png` to override the built-in image.

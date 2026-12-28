@@ -8,7 +8,6 @@ import com.nyx.client.module.HitFlick;
 import com.nyx.client.module.BlockHit;
 import com.nyx.client.module.FreeCam;
 import com.nyx.client.module.FreeLook;
-import com.nyx.client.module.HandAura;
 import com.nyx.client.module.PearlCatch;
 import com.nyx.client.module.CustomSky;
 import com.nyx.client.module.Scaffold;
@@ -48,7 +47,6 @@ public abstract class MinecraftClientMixin {
 		AutoMace.onFrame(client);
 		HitFlick.onFrame(client);
 		BackTrack.onFrame(client);
-		HandAura.onFrame(client);
 		CustomSky.onFrame(client);
 	}
 

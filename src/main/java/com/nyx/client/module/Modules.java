@@ -21,7 +21,6 @@ public final class Modules {
 	public static final String FREE_CAM = "free_cam";
 	public static final String SCAFFOLD = "scaffold";
 	public static final String BACK_TRACK = "back_track";
-	public static final String HAND_AURA = "hand_aura";
 	public static final String CUSTOM_SKY = "custom_sky";
 
 	private static final List<Module> ALL = new ArrayList<>();
@@ -214,18 +213,6 @@ public final class Modules {
 				.option(Option.slider("cooldown", "Cooldown", "Seconds to wait before BackTrack can hold again after the last hold ended.", 0, 30, 1, 5, "s"))
 				.option(Option.toggle("render_server_pos", "Render Server Pos", "Draws a box at the delayed server-side position while updates are held.", true))
 				.option(Option.text("color", "Color", "Box color as hex. #RRGGBB or #AARRGGBB.", "#55FFFF")));
-
-		// VISUALS
-		ALL.add(Module.toggle(HAND_AURA, "Hand Aura", "Glowing particles around your first person hands. They follow the hands through swings and use animations. The particles are drawn in the hand's own matrix space.", Category.VISUALS)
-				.option(Option.mode("style", "Style", "DEFAULT: soft orbit. FLAME: fast rising warm sparks. ELECTRIC: jittering blue white. MAGIC: slow purple spiral. PULSE: breathing light. NEBULA: slow drifting mixed hues.", "DEFAULT", "FLAME", "ELECTRIC", "MAGIC", "PULSE", "NEBULA"))
-				.option(Option.mode("hands", "Hands", "Which hands get the aura.", "BOTH", "LEFT", "RIGHT"))
-				.option(Option.slider("count", "Count", "How many particles orbit each hand.", 1, 64, 1, 24, ""))
-				.option(Option.slider("spread", "Spread", "How far the particles float from the hand.", 0.05, 1.0, 0.05, 0.5, ""))
-				.option(Option.slider("size", "Size", "Particle size.", 0.01, 1.0, 0.01, 0.2, ""))
-				.option(Option.slider("speed", "Speed", "How fast the particles move.", 1, 100, 1, 35, "%"))
-				.option(Option.slider("opacity", "Opacity", "Particle brightness. 0 = invisible.", 0, 100, 5, 80, "%"))
-				.option(Option.toggle("rainbow", "Rainbow", "Cycles the hue over time instead of using the Color below.", true))
-				.option(Option.text("color", "Color", "Particle color as hex, used when Rainbow is off. #RRGGBB or #AARRGGBB.", "#7F5FFF")));
 
 		// VISUALS
 		ALL.add(Module.toggle(CUSTOM_SKY, "Custom Sky", "Recolors the sky dome and the horizon, hides the sun or the moon, and draws a texture from config/nyx/sky/ over the sky. The overlay is sky aligned: it turns with the sky like the vanilla sun.", Category.VISUALS)
